@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furniture Design | Premium Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSection('hero')">WoodCraft</div>
+            
+            <ul class="nav-links">
+                <li><a href="#hero">Furniture</a></li>
+                <li><a href="#categories">Designers</a></li>
+                <li><a href="#shop">Trends</a></li>
+                <li><a href="#featured">Blog</a></li>
+                <li><button onclick="openModal('contactModal')" class="nav-btn-link">About Us / Contact</button></li>
+            </ul>
+
+            <div class="nav-auth">
+                <button onclick="openModal('loginModal')" class="login-link">Login</button>
+                <button onclick="openModal('signupModal')" class="btn-gold btn-small">Sign Up</button>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="mobile-menu hidden">
+        <a href="#hero" onclick="toggleMobileMenu()">Furniture</a>
+        <a href="#categories" onclick="toggleMobileMenu()">Designers</a>
+        <a href="#shop" onclick="toggleMobileMenu()">Trends</a>
+        <a href="#featured" onclick="toggleMobileMenu()">Blog</a>
+        <button onclick="toggleMobileMenu(); openModal('contactModal')">About Us / Contact</button>
+        <div class="mobile-menu-divider"></div>
+        <button onclick="toggleMobileMenu(); openModal('loginModal')">Login</button>
+        <button onclick="toggleMobileMenu(); openModal('signupModal')" class="text-gold">Sign Up</button>
+    </div>
+
+
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Furniture Design</h1>
+            <a href="#shop" class="btn-gold btn-large">Show More</a>
+
+            <div class="hero-image-container">
+                <div class="hero-image-overlay"></div>
+            </div>
+        </div>
+    </header>
+
+
+    <section id="categories" class="categories-section">
+        <h2 class="section-title">Products</h2>
+
+        <div class="categories-wrapper">
+            <div onclick="filterCategory('couches')" class="category-card">
+                <div class="category-icon-circle">
+                    <i class="fa-solid fa-couch"></i>
+                </div>
+                <h3 class="category-name">Couches</h3>
+                <p class="category-desc">Comfortable sofas for relaxation</p>
+            </div>
+
+            <div class="connector-line">
+                <div class="connector-dot"></div>
+            </div>
+
+            <div onclick="filterCategory('armchairs')" class="category-card">
+                <div class="category-icon-circle">
+                    <i class="fa-solid fa-chair"></i>
+                </div>
+                <h3 class="category-name">Armchairs</h3>
+                <p class="category-desc">Comfortable armchairs for seating</p>
+            </div>
+
+            <div class="connector-line">
+                <div class="connector-dot"></div>
+            </div>
+
+            <div onclick="filterCategory('chairs')" class="category-card">
+                <div class="category-icon-circle">
+                    <i class="fa-solid fa-sheet-plastic"></i>
+                </div>
+                <h3 class="category-name">Chairs</h3>
+                <p class="category-desc">Modern chairs for the office</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="featured" class="featured-section">
+        <div class="featured-container">
+            <div class="featured-image-side">
+                <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=600&q=80" alt="Drop Chair" class="featured-img">
+            </div>
+            <div class="featured-text-side">
+                <h2 class="featured-title">Drop Chair</h2>
+                <p class="featured-subtitle">The Yellow leather edition</p>
+                <p class="featured-description">
+                    Stunning piece of furniture that combines modern design with timeless elegance. Its distinctive shape and bright yellow color make it a real eye-catcher in any room. The chair is not only stylish but also comfortable and soft.
+                </p>
+                <div>
+                    <a href="#shop" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="shop" class="shop-section">
+        <div class="shop-container">
+            <div class="shop-header">
+                <div class="shop-header-text">
+                    <h2 class="shop-title">Explore Our Catalog</h2>
+                    <p class="shop-subtitle">Premium design setups matched carefully for your comfort zone</p>
+                </div>
+                
+                <div class="filter-controls">
+                    <button onclick="filterCategory('all')" id="btn-all" class="filter-btn active">All Items</button>
+                    <button onclick="filterCategory('couches')" id="btn-couches" class="filter-btn">Couches</button>
+                    <button onclick="filterCategory('armchairs')" id="btn-armchairs" class="filter-btn">Armchairs</button>
+                    <button onclick="filterCategory('chairs')" id="btn-chairs" class="filter-btn">Chairs</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="product-grid"></div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <p class="footer-brand">WoodCraft Premium Furniture</p>
+        <p class="footer-copyright">&copy; 2026 WoodCraft Inc. All rights reserved. Elegant designs curated beautifully.</p>
+    </footer>
+
+
+    <div id="contactModal" class="modal-overlay hidden">
+        <div class="modal-box modal-light">
+            <button onclick="closeModal('contactModal')" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal-title text-dark-green">Contact Us</h3>
+            <p class="modal-subtitle">Drop your information below and our interior designers will reach out shortly.</p>
+            <form onsubmit="handleSubmit(event, 'contactModal')" class="modal-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit-dark">Send Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay hidden">
+        <div class="modal-box modal-dark">
+            <button onclick="closeModal('loginModal')" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal-title text-gold text-center">Account Login</h3>
+            <form onsubmit="handleSubmit(event, 'loginModal')" class="modal-form">
+                <div class="form-group dark-input">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group dark-input">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn-gold btn-full">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal-overlay hidden">
+        <div class="modal-box modal-dark">
+            <button onclick="closeModal('signupModal')" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal-title text-gold text-center">Register</h3>
+            <form onsubmit="handleSubmit(event, 'signupModal')" class="modal-form">
+                <div class="form-group dark-input">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group dark-input">
+                    <label>Email Address</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group dark-input">
+                    <label>Create Password</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn-gold btn-full">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
